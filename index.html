@@ -318,7 +318,7 @@ const email = form.elements.email;
 const submit = form.querySelector('button');
 const msg = document.querySelector('#waitlistMsg');
 const label = submit.innerHTML;
-const endpoint = 'https://uniagora-landing.onrender.com/api/v1/waitlist/';
+const endpoint = '/.netlify/functions/waitlist';
 function feedback(text, error = false) {
     msg.classList.toggle('error', error);
     msg.textContent = text;
