@@ -111,6 +111,11 @@ input{height:52px;width:100%;background:white;border:1px solid #a6b9af}
 form{margin-top:22px}
 figcaption{padding:10px;font-size:13px}
 }
+#countdown{margin-top:22px;font-size:14px;font-weight:600;color:var(--green)}
+#countdown [role=timer]{display:grid;grid-template-columns:repeat(4,1fr);max-width:350px;gap:8px;margin-top:10px}
+#countdown span{background:#eaf3e9;border-radius:12px;padding:9px 0;text-align:center;font-size:12px}
+#countdown b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+#countdown span:last-child{background:#ffedc4;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -145,6 +150,13 @@ figcaption{padding:10px;font-size:13px}
 <noscript>Enable JavaScript to join the waitlist.</noscript>
 <div id="waitlistMsg" role="status" aria-live="polite" aria-atomic="true"></div>
 </form>
+<div id="countdown">
+    <time datetime="2027-01-01T00:00:00+01:00">Countdown to 1 January 2027 · 12:00 am WAT</time>
+    <div role="timer" aria-label="Time until 1 January in Lagos">
+        <span><b>–</b>Days</span><span><b>–</b>Hours</span>
+        <span><b>–</b>Minutes</span><span><b>–</b>Seconds</span>
+    </div>
+</div>
 </div>
 <figure class="hero-slider" id="heroCarousel" aria-label="UniAGORA app previews">
 <div class="slides">
@@ -228,7 +240,7 @@ figcaption{padding:10px;font-size:13px}
 
 </section>
 <section id="community" class="container">
-<div id="countdown"><h2>Follow the launch</h2>
+<div><h2>Follow the launch</h2>
 <p>We’ll announce launch dates and participating universities on our WhatsApp channel.</p></div>
 <a class="pill" href="https://whatsapp.com/channel/0029Vb8JuVF7oQhfrO0XoE3n" target="_blank" rel="noopener noreferrer">Follow on WhatsApp ↗</a>
 </section>
@@ -260,7 +272,7 @@ figcaption{padding:10px;font-size:13px}
                             Features
                         </a>
                         <a href="#countdown">
-                            Launch updates
+                            Countdown
                         </a>
                         <a href="#community">
                             Community
@@ -369,6 +381,25 @@ function showPreview(step) {
 document.querySelectorAll('figcaption button').forEach((button,i) => {
     button.addEventListener('click', () => showPreview(i ? 1 : -1));
 });
+
+// Midnight in Lagos, independent of the visitor's time zone.
+const deadline = Date.parse(document.querySelector('#countdown time').dateTime);
+const clock = document.querySelector('#countdown [role="timer"]');
+function tick() {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) {
+        document.querySelector('#countdown').textContent = 'Happy New Year! Follow our WhatsApp channel for launch updates.';
+        return;
+    }
+    const seconds = Math.ceil(remaining / 1000);
+    const units = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+                   Math.floor(seconds / 60) % 60, seconds % 60];
+    units.forEach((value, index) => {
+        clock.children[index].firstElementChild.textContent = String(value).padStart(2, '0');
+    });
+    setTimeout(tick, remaining % 1000 || 1000);
+}
+tick();
 </script>
 </body>
 </html>
