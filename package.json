@@ -1,0 +1,11 @@
+{
+  "name": "uniagora-waitlist",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "latest"
+  }
+}
