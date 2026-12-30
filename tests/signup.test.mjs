@@ -23,7 +23,6 @@ test('storage failure never reports success',async()=>{
   assert.equal((await signup(post('a@site.com'),()=>{throw Error()})).status,503);
 });
 test('provider success, failure and missing credentials',async()=>{
-  process.env.CONTEXT='production';
   const calls=[];
   const db={sql:async parts=>{calls.push(parts.join('?'));return [{attempts:1}]}};
   delete process.env.BREVO_API_KEY;
